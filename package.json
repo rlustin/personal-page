@@ -17,10 +17,10 @@
     "realtime-bpm-analyzer": "^4.0.2"
   },
   "devDependencies": {
-    "esbuild": "^0.20.0",
-    "prettier": "^3.7.4",
-    "stylelint": "^16.26.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1",
+    "stylelint": "^18.1.0",
     "stylelint-config-prettier-scss": "^1.0.0",
-    "stylelint-config-standard-scss": "^16.0.0"
+    "stylelint-config-standard-scss": "^18.0.0"
   }
 }
