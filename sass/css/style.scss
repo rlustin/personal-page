@@ -1454,6 +1454,13 @@ nav.top {
     margin: 0;
   }
 
+  .summary {
+    font-family: Inter, sans-serif;
+    margin: 1rem 0 0;
+    padding: 0;
+    max-width: none;
+  }
+
   .contacts {
     display: flex;
     flex-direction: column;
@@ -1573,6 +1580,13 @@ nav.top {
       margin: 0;
       padding: 0;
       max-width: none;
+    }
+
+    .stack {
+      margin: 0.5rem 0 0;
+      padding: 0;
+      max-width: none;
+      font-size: var(--small);
     }
   }
 

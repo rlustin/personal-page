@@ -32,6 +32,11 @@ description %}My resume.{% endblock %} {% block body_class %}page-resume connect
           </li>
         </ul>
       </address>
+      <p class="summary">
+        Software engineer. Since 2017, I have been building Memo&nbsp;Bank’s core banking system and
+        its connections to payment networks. I know how the bank runs, and I use that to decide what
+        to build.
+      </p>
     </div>
   </div>
   <div class="timeline-item">
@@ -43,33 +48,58 @@ description %}My resume.{% endblock %} {% block body_class %}page-resume connect
         </h3>
 
         <p class="metadata">
-          <a href="https://memo.bank">Memo Bank</a> ·
+          <a href="https://memo.bank">Memo&nbsp;Bank</a> ·
           <time datetime="2017-05">May 2017 to present</time>
+        </p>
+        <p class="stack">
+          Kotlin&nbsp;· Spring&nbsp;Boot&nbsp;· PostgreSQL&nbsp;· Kafka&nbsp;· RabbitMQ&nbsp;·
+          React&nbsp;· TypeScript&nbsp;· Terraform&nbsp;· AWS&nbsp;· GCP&nbsp;· ISO&nbsp;20022
         </p>
       </header>
 
       <div class="description">
         <p>
-          <strong>Joined on day one</strong> — Grew from engineer to Senior Staff while building a
-          new bank for SMEs. Designed and implemented a distributed Core Banking System, the
-          operational backbone enabling all banking products in a highly regulated environment.
+          <strong>Founding engineer</strong> — Joined on day one and grew from engineer to Senior
+          Staff while building a new bank for SMEs. Designed and implemented the distributed core
+          banking system under strict regulatory requirements, with payments as my main focus.
         </p>
         <p>
-          <strong>Built real-time payment infrastructure</strong> — Progressed from indirect SEPA
-          through a partner to direct participation in EBA Clearing (STEP2, RT1). Integrated Visa
-          card issuing as a principal member. Connected to the European Central Bank for liquidity
-          management and J.P. Morgan for international transfers. Achieved Swift Customer Security
-          Programme certification.
+          <strong>Built real-time payment infrastructure</strong> — Designed payment processing that
+          runs in real time, 24/7, and bridges to the external systems that still work in batches.
+          Took the bank from indirect SEPA to direct participation in EBA Clearing (STEP2, RT1).
+          Integrated Visa card issuing, with the bank as a principal member. Connected it to the
+          European Central Bank for liquidity management, and to J.P. Morgan and BNY for
+          international transfers. Created the gateway that connects the bank to Swift. Brought the
+          first non-euro currency (USD) into the system, then added GBP, CAD, and CHF accounts
+          alongside euro accounts.
         </p>
         <p>
-          <strong>Scaled from zero to multi-billion euro monthly volume</strong> — Maintained
-          reliability and compliance through rapid volume growth and partner feature rollouts.
+          <strong>Scaled from zero to multibillion-euro monthly volume</strong> — Maintained
+          reliability and compliance through rapid volume growth and partner feature rollouts. In
+          2026, our 22-person product and engineering team ran at 99.99+% uptime and deployed code
+          41&nbsp;minutes after merging it. Tracked down production hot spots, scaled instant
+          payment processing ahead of traffic bursts, made stuck payments resolve themselves, and
+          cut alert noise to reduce escalations.
         </p>
         <p>
-          <strong>Owned payments end-to-end</strong> — Balanced technical depth with product
-          pragmatism. Acted as my own product manager when needed: scoped features, defined
-          requirements, made trade-offs. Documented systems and enabled colleagues to own complex
-          testing cycles and rollouts. Represented the bank externally to EBA Clearing and Swift.
+          <strong>Owned payments end-to-end</strong> — Acted as my own product manager: scoped
+          features, defined requirements, made trade-offs. Led the liquidity management module from
+          idea to production with the treasury team. Gave colleagues tools to repair or return
+          payments, and to run complex test cycles and rollouts on their own. Represented the bank
+          to its payment networks and correspondent banks.
+        </p>
+        <p>
+          <strong>Led through influence</strong> — Set the technical direction for payments through
+          RFCs, and taught the domain to other engineers through demos and talks. Proposed
+          improvements to the bank’s processes and tools to make it more efficient, and got
+          operations, finance, and risk teams on board.
+        </p>
+        <p>
+          <strong>Equipped the team with AI tools</strong> — Contributed to the company’s shared
+          Claude Code setup, which gives every engineer the team’s coding rules and lets Claude
+          investigate production through logs, traces, and read-only access to anonymized databases.
+          Added background agents that fix flaky tests, remove dead code, and prune tests that can’t
+          fail.
         </p>
       </div>
     </article>
