@@ -1400,6 +1400,27 @@ nav.top {
   }
 }
 
+/* Automatic hyphenation breaks a word on almost every line of the narrow cards,
+   and its soft hyphens split words apart when the PDF is read as text. */
+.page-resume {
+  hyphens: manual;
+}
+
+/* Text for screen readers and for the printed resume, not shown on screen */
+@media screen {
+  .print-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
 /* Timeline header card (name + contact) */
 .timeline-item-header {
   margin-left: -3rem;
@@ -1921,4 +1942,193 @@ nav.top {
   font-family: GeistMono, monospace;
   opacity: 0.6;
   font-size: var(--small);
+}
+
+/* ============================================
+   PRINT
+   ============================================ */
+
+@page resume {
+  margin: 14mm 16mm;
+}
+
+@media print {
+  html:has(.page-resume) {
+    font-size: 10pt;
+  }
+
+  /* Resume: plain two-column layout, no cards, no timeline.
+     Rules use borders rather than backgrounds, which browsers skip when printing. */
+  .page-resume {
+    page: resume;
+    background: #fff;
+
+    /* Positioned and translucent elements are extracted out of reading order */
+    a,
+    h1 {
+      position: static;
+    }
+
+    .metadata {
+      opacity: 1;
+      color: #595959;
+    }
+
+    .nav,
+    .timeline::before,
+    .timeline-marker,
+    .timeline-item::after,
+    .timeline-header-card::before,
+    .timeline-bookend-card::after {
+      display: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .timeline {
+      margin: 0;
+      padding-left: 0;
+      max-width: none;
+    }
+
+    .timeline-item,
+    .timeline-item.timeline-item-header,
+    .timeline-item-bookend {
+      margin: 0 0 1rem;
+      width: auto;
+    }
+
+    /* Section names that resume parsers look for. Positioned like the timeline items
+       around them: a static sibling is painted, and so extracted, before all of them. */
+    h2.print-label {
+      position: relative;
+      width: auto;
+      max-width: none;
+      margin: 0 0 0.35rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: 0.85rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #595959;
+      break-after: avoid;
+    }
+
+    .timeline-header-card,
+    .timeline-bookend-card,
+    .timeline .job-entry,
+    .timeline .education-entry {
+      display: flow-root;
+      background: none;
+      border: 0;
+      border-top: 0.75pt solid var(--border-color);
+      box-shadow: none;
+      padding: 1rem 0 0;
+    }
+
+    .timeline-header-card {
+      border-top: 3pt solid var(--accent-primary);
+
+      .contacts {
+        flex-flow: row wrap;
+        align-items: center;
+        gap: 0;
+
+        li + li::before {
+          content: '·';
+          display: inline;
+          width: auto;
+          height: auto;
+          background: none;
+          border: none;
+          margin: 0 0 0 0.5rem;
+          opacity: 1;
+          color: #595959;
+        }
+      }
+
+      .summary {
+        margin-top: 0.75rem;
+      }
+    }
+
+    /* Left column: title, employer, dates. Right column: the text. */
+    .timeline .job-entry header,
+    .timeline .education-entry h3,
+    .timeline-bookend-card h2 {
+      float: left;
+      width: 13rem;
+    }
+
+    .timeline .job-entry .description,
+    .timeline .education-entry p,
+    .timeline-bookend-card .interests-grid {
+      margin-left: 14.5rem;
+    }
+
+    .timeline .job-entry {
+      header h3,
+      .description {
+        margin-top: 0;
+      }
+
+      header h3 {
+        font-size: 1.2rem;
+        line-height: 1.25;
+      }
+
+      .stack {
+        font-size: 0.85rem;
+      }
+
+      .description p {
+        margin-bottom: 0.6rem;
+        break-inside: avoid;
+      }
+    }
+
+    .timeline .job-entry,
+    .timeline .education-entry,
+    .timeline-bookend-card {
+      break-inside: avoid;
+    }
+
+    .timeline .education-entry h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .timeline-bookend-card {
+      h2 {
+        font-family: GeistMono, monospace;
+        font-size: 1.2rem;
+        line-height: 1.25;
+        letter-spacing: 0;
+        margin: 0 !important;
+      }
+
+      .interests-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .interests-right {
+        gap: 0.75rem;
+      }
+
+      .interest-item {
+        padding: 0;
+        border: 0;
+
+        h3 {
+          margin-bottom: 0.25rem;
+        }
+      }
+    }
+  }
 }
