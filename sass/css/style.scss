@@ -1388,7 +1388,9 @@ nav.top {
   }
 
   @media screen and (width >= 480px) {
-    max-width: 38rem;
+    /* Leave room on each side for the header card, which overhangs the timeline's left edge,
+       plus a 1rem gutter */
+    max-width: min(38rem, calc(100% - 8.5rem - 8px));
     margin: 0 auto var(--second);
     padding-left: 4rem;
 
