@@ -1662,6 +1662,7 @@ nav.top {
   padding: 1rem 1.25rem;
   margin: 0;
 
+  h2,
   h3 {
     font-weight: normal;
     margin: 0 0 0.5rem;
@@ -1672,6 +1673,14 @@ nav.top {
     @media screen and (width >= 480px) {
       font-size: var(--first);
     }
+  }
+
+  h2 {
+    width: auto;
+    line-height: inherit;
+    letter-spacing: 0;
+    border: 0;
+    background: none;
   }
 
   .metadata {
@@ -1685,6 +1694,10 @@ nav.top {
     display: block;
     margin-top: 0.5rem;
     font-size: var(--base);
+  }
+
+  h2 + .education-details {
+    margin-top: 0;
   }
 
   p {
@@ -2058,6 +2071,7 @@ nav.top {
 
     /* Left column: title, employer, dates. Right column: the text. */
     .timeline .job-entry header,
+    .timeline .education-entry h2,
     .timeline .education-entry h3,
     .timeline-bookend-card h2 {
       float: left;
@@ -2097,6 +2111,7 @@ nav.top {
       break-inside: avoid;
     }
 
+    .timeline .education-entry h2,
     .timeline .education-entry h3 {
       margin: 0;
       font-size: 1.2rem;
