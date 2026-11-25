@@ -1,6 +1,6 @@
 {% extends "base.html" %} {% block title %}Raphaël Lustin’s resume{% endblock %} {% block
-description %}My resume.{% endblock %} {% block body_class %}page-resume connector-line{% endblock
-%} {% block content %}
+description %}{{ page.description }}{% endblock %} {% block body_class %}page-resume
+connector-line{% endblock %} {% block content %}
 <p class="nav">
   <a href="/">← home</a>
 </p>
@@ -12,7 +12,7 @@ description %}My resume.{% endblock %} {% block body_class %}page-resume connect
       <address>
         <ul class="contacts" aria-label="Contact information">
           <li>Paris, France</li>
-          <li>raphael@lustin.fr</li>
+          <li><a href="mailto:raphael@lustin.fr">raphael@lustin.fr</a></li>
           <li>
             <a href="https://github.com/rlustin">
               <svg
@@ -187,12 +187,12 @@ description %}My resume.{% endblock %} {% block body_class %}page-resume connect
       <h3>Master of Engineering</h3>
       <p class="metadata">
         <a href="https://www.insa-lyon.fr/">INSA de Lyon</a> · <i>Grande École</i> in
-        <a href="https://gi.insa-lyon.fr/">Industrial engineering</a> · Graduated
+        <a href="https://gi.insa-lyon.fr/">Industrial Engineering</a> · Graduated
         <time datetime="2012">2012</time>
       </p>
       <p class="education-details">
         Including one term at
-        <a href="https://www.kth.se/en">Royal Institute of Technology (KTH)</a>, Stockholm, Sweden
+        <a href="https://www.kth.se/en">KTH Royal Institute of Technology</a>, Stockholm, Sweden
       </p>
     </article>
   </div>
