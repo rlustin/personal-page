@@ -1921,10 +1921,11 @@ nav.top {
     }
   }
 
-  ul, ol {
+  ul,
+  ol {
     margin: 0 0 var(--first);
     padding-left: 1.5rem;
-    list-style-type: "– ";
+    list-style-type: '– ';
 
     li {
       display: list-item;
